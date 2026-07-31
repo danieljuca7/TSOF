@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA Tech Hub | Qualidade & Testes de Software</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIÁVEIS DE CORES & CONFIGURAÇÕES GERAIS --- */
+        :root {
+            --purple-dark: #72418C;
+            --purple-darker: #1e0d29;
+            --purple-deep: #12061a;
+            --purple-light: #B098C1;
+            --purple-glow: #bd7bf0;
+            --purple-accent: #e1b3ff;
+            --card-bg: rgba(30, 13, 41, 0.65);
+            --card-border: rgba(176, 152, 193, 0.25);
+            --text-main: #f3effa;
+            --text-muted: #bdaecf;
+            --neon-green: #00ffaa;
+            --neon-pink: #af71fa;
+            --radius: 16px;
+            --shadow-glow: 0 8px 32px 0 rgba(114, 65, 140, 0.37);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            background-color: var(--purple-deep);
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(114, 65, 140, 0.3) 0%, transparent 40%),
+                radial-gradient(circle at 85% 70%, rgba(176, 152, 193, 0.15) 0%, transparent 45%),
+                linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        /* Animação de linhas de código fluindo em background */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(180deg, transparent 0%, rgba(114, 65, 140, 0.05) 50%, transparent 100%);
+            pointer-events: none;
+            animation: scanline 8s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 50px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- CABEÇALHO TECH --- */
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .tech-tag {
+            display: inline-block;
+            font-family: 'Fira Code', monospace;
+            background: rgba(114, 65, 140, 0.3);
+            border: 1px solid var(--purple-light);
+            color: var(--purple-accent);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            box-shadow: 0 0 15px rgba(176, 152, 193, 0.2);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff 0%, var(--purple-light) 60%, var(--purple-glow) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            text-shadow: 0 0 30px rgba(114, 65, 140, 0.5);
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* --- SEÇÕES (GLASSMORPHISM) --- */
+        section {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: var(--radius);
+            padding: 40px;
+            margin-bottom: 50px;
+            box-shadow: var(--shadow-glow);
+            border: 1px solid var(--card-border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 4px; height: 100%;
+            background: linear-gradient(to bottom, var(--purple-light), var(--purple-dark));
+        }
+
+        h2 {
+            color: #ffffff;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h2::before {
+            content: '//';
+            font-family: 'Fira Code', monospace;
+            color: var(--purple-light);
+            font-size: 1.5rem;
+        }
+
+        /* --- CARDS FLIP FUTURISTAS --- */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .single-card-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 25px;
+        }
+
+        .single-card-container .card-flip {
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .card-flip {
+            background-color: transparent;
+            height: 240px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            border-radius: var(--radius);
+        }
+
+        .card-flip.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: var(--radius);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            border: 1px solid var(--card-border);
+        }
+
+        .card-front {
+            background: linear-gradient(145deg, rgba(114, 65, 140, 0.25), rgba(30, 13, 41, 0.8));
+            color: #ffffff;
+        }
+
+        .card-front h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+
+        .card-front span {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            color: var(--purple-light);
+            margin-top: 15px;
+            padding: 4px 12px;
+            background: rgba(114, 65, 140, 0.3);
+            border-radius: 12px;
+            border: 1px solid rgba(176, 152, 193, 0.3);
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, var(--purple-dark), var(--purple-deep));
+            color: var(--text-main);
+            transform: rotateY(180deg);
+            border-color: var(--purple-light);
+            box-shadow: 0 0 25px rgba(114, 65, 140, 0.5);
+        }
+
+        .card-back p {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* --- CASOS DE FALHA (CYBER BUG REPORT) --- */
+        .failed-cases {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .case-item {
+            background: rgba(20, 8, 28, 0.6);
+            padding: 25px;
+            border-radius: var(--radius);
+            border-left: 4px solid var(--neon-pink);
+            border-top: 1px solid rgba(255, 0, 127, 0.2);
+            border-right: 1px solid rgba(255, 0, 127, 0.1);
+            border-bottom: 1px solid rgba(255, 0, 127, 0.1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .case-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .case-item h3 {
+            color: var(--neon-pink);
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        
+
+        /* ===================================================
+           QUIZ INOVADOR - ESTILO TERMINAL CYBER / GAMIFICADO
+           =================================================== */
+        .quiz-wrapper {
+            background: rgba(18, 6, 26, 0.9);
+            border: 1px solid var(--purple-light);
+            border-radius: 12px;
+            padding: 0;
+            overflow: hidden;
+            box-shadow: 0 0 35px rgba(114, 65, 140, 0.4);
+        }
+
+        /* Header Estilo Janela de Código */
+        .quiz-terminal-header {
+            background: #150721;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .terminal-dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .dot-red { background: #ff5f56; }
+        .dot-yellow { background: #ffbd2e; }
+        .dot-green { background: #27c93f; }
+
+        .terminal-title {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            color: var(--purple-light);
+        }
+
+        .quiz-progress-bar-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .quiz-progress-bar {
+            height: 100%;
+            width: 10%;
+            background: linear-gradient(90deg, var(--purple-dark), var(--neon-green));
+            transition: width 0.4s ease;
+            box-shadow: 0 0 10px var(--neon-green);
+        }
+
+        .quiz-body {
+            padding: 35px;
+        }
+
+        .quiz-step {
+            display: none;
+            animation: fadeIn 0.4s cubic-bezier(0.39, 0.575, 0.565, 1) forwards;
+        }
+
+        .quiz-step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-number {
+            font-family: 'Fira Code', monospace;
+            color: var(--neon-green);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 8px rgba(0, 255, 170, 0.4);
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 25px;
+        }
+
+        .cyber-options {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .cyber-option {
+            background: rgba(114, 65, 140, 0.15);
+            border: 1px solid rgba(176, 152, 193, 0.2);
+            padding: 16px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1rem;
+            position: relative;
+        }
+
+        .cyber-option:hover {
+            background: rgba(114, 65, 140, 0.35);
+            border-color: var(--purple-light);
+            transform: translateX(6px);
+            box-shadow: 0 0 15px rgba(176, 152, 193, 0.2);
+        }
+
+        .cyber-option.selected {
+            border-color: var(--neon-green);
+            background: rgba(0, 255, 170, 0.1);
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(0, 255, 170, 0.2);
+        }
+
+        .cyber-option.correct-flash {
+            background: rgba(0, 255, 170, 0.25) !important;
+            border-color: var(--neon-green) !important;
+            color: #ffffff !important;
+        }
+
+        .cyber-option.wrong-flash {
+            background: rgba(255, 0, 127, 0.25) !important;
+            border-color: var(--neon-pink) !important;
+        }
+
+        .opt-prefix {
+            font-family: 'Fira Code', monospace;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--purple-light);
+            flex-shrink: 0;
+        }
+
+        .quiz-controls {
+            margin-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-cyber {
+            background: linear-gradient(135deg, var(--purple-dark), #8a4cb0);
+            color: #ffffff;
+            border: 1px solid var(--purple-light);
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(114, 65, 140, 0.4);
+            font-family: 'Fira Code', monospace;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-cyber:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(176, 152, 193, 0.6);
+            background: linear-gradient(135deg, #8a4cb0, var(--purple-dark));
+        }
+
+        .btn-cyber:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* Quiz Resultado Final */
+        .quiz-result-card {
+            text-align: center;
+            padding: 20px;
+            display: none;
+        }
+
+        .result-score-circle {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--purple-dark) 0%, var(--purple-deep) 100%);
+            border: 4px solid var(--purple-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px auto;
+            box-shadow: 0 0 30px rgba(176, 152, 193, 0.4);
+        }
+
+        .result-score-num {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--neon-green);
+            line-height: 1;
+        }
+
+        .result-score-total {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* --- JOGO DA FORCA (CYBER HACKING) --- */
+        .hangman-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+            text-align: center;
+        }
+
+        .word-display {
+            font-family: 'Fira Code', monospace;
+            font-size: 2.5rem;
+            letter-spacing: 12px;
+            font-weight: bold;
+            color: #ffffff;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 15px 30px;
+            border-radius: 12px;
+            border: 1px solid var(--purple-light);
+            box-shadow: inset 0 0 15px rgba(114, 65, 140, 0.5);
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .keyboard {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            max-width: 680px;
+        }
+
+        .key-btn {
+            background: rgba(114, 65, 140, 0.2);
+            border: 1px solid var(--purple-light);
+            color: #ffffff;
+            padding: 12px 16px;
+            font-family: 'Fira Code', monospace;
+            font-weight: bold;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .key-btn:hover:not(:disabled) {
+            background: var(--purple-light);
+            color: var(--purple-deep);
+            box-shadow: 0 0 15px var(--purple-light);
+        }
+
+        .key-btn:disabled {
+            opacity: 0.2;
+            border-color: transparent;
+            cursor: not-allowed;
+        }
+
+        .status-tracker {
+            font-family: 'Fira Code', monospace;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        .status-tracker span {
+            color: var(--neon-pink);
+            font-weight: bold;
+            text-shadow: 0 0 8px rgba(255, 0, 127, 0.5);
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.2rem; }
+            section { padding: 25px; }
+            .grid-cards { grid-template-columns: 1fr; }
+            .word-display { font-size: 1.6rem; letter-spacing: 6px; }
+            .key-btn { padding: 8px 12px; font-size: 0.9rem; }
+            .quiz-body { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="tech-tag">Teste de Software</div>
+            <h1>Garantia de Qualidade & Testes</h1>
+        </header>
+
+        <!-- O QUE É TESTE DE SOFTWARE -->
+        <section>
+            <h2>O que é Teste de Software?</h2>
+            <p>É uma forma de verificar se um programa ou algum sistema está funcionando do jeito certo. Com ele podemos encontrar erros e também garantir que tudo funcione corretamente, antes de mandarmos o nosso software para o usuário utilizá-lo.</p>
+        </section>
+
+        <!-- A IMPORTÂNCIA DE TESTAR -->
+        <section>
+            <h2>Qual a Importância de Testar?</h2>
+            <p style="color: var(--text-muted);">Interaja com o bloco abaixo para revelar o que há escrito:</p>
+            <div class="single-card-container">
+                <div class="card-flip" onclick="toggleCard(this)">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <h3>Qualidade e Confiança</h3>
+                            <span>Clique para virar ↺</span>
+                        </div>
+                        <div class="card-back">
+                            <p>É importante, pois garantimos confiança para o usuário. Fazer o teste é garantir que o software esteja funcionando corretamente e sem falhas, identificando qualquer tipo de erro, falta de segurança ou bug, por fim oferecendo mais qualidade.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXEMPLOS DE FALHAS -->
+        <section>
+            <h2>Falhas de Produção: Impacto Real</h2>
+            <p style="margin-bottom: 25px; color: var(--text-muted);">Casos onde falhas graves em testes bloquearam ou comprometeram sistemas críticos:</p>
+            <div class="failed-cases">
+                <div class="case-item">
+                    <h3>Sistema Taurus</h3>
+                    <p>Os requisitos mudaram constantemente durante o desenvolvimento para acomodar diferente interesses do mercado. Portanto, quando o sistema foi submetido à testes de integração, falharam por conta da sobre carga e também apresentava graves problemas pela vulnerabilidade na segurança. </p>
+                </div>
+                <div class="case-item">
+                    <h3>Logística Militar ECSS (EUA)</h3>
+                    <p>O projeto foi interrompido após testes de aceitação demonstrarem incompatibilidade de integração entre módulos fundamentais, economizando bilhões em riscos operacionais.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TIPOS DE TESTE -->
+        <section>
+            <h2>Tipos de Teste de Software</h2>
+            <p style="color: var(--text-muted);">Explore a matriz de testes clicando nos cards abaixo:</p>
+            <div class="grid-cards">
+                <div class="card-flip" onclick="toggleCard(this)">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <h3>Teste Unitário</h3>
+                            <span>Clique para virar ↺</span>
+                        </div>
+                        <div class="card-back">
+                            <p>Valida o funcionamento isolado da menor unidade do código-fonte (funções, métodos ou classes).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-flip" onclick="toggleCard(this)">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <h3>Teste de Integração</h3>
+                            <span>Clique para virar ↺</span>
+                        </div>
+                        <div class="card-back">
+                            <p>Garante que múltiplos módulos e APIs da aplicação se comuniquem perfeitamente em conjunto.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-flip" onclick="toggleCard(this)">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <h3>Teste Funcional</h3>
+                            <span>Clique para virar ↺</span>
+                        </div>
+                        <div class="card-back">
+                            <p>Mapeia a aplicação com foco nas regras de negócio e nos fluxos esperados pelo usuário final.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-flip" onclick="toggleCard(this)">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <h3>Teste de Desempenho</h3>
+                            <span>Clique para virar ↺</span>
+                        </div>
+                        <div class="card-back">
+                            <p>Mede atraso, tempo de resposta e estabilidade do sistema sob altas cargas de requisições.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUIZ DE CONHECIMENTOS (INOVADOR & INTERATIVO) -->
+        <section>
+            <h2>Quiz Interativo</h2>
+            
+            <div class="quiz-wrapper">
+                <div class="quiz-terminal-header">
+                    <div class="terminal-dots">
+                        <span class="dot dot-red"></span>
+                        <span class="dot dot-yellow"></span>
+                        <span class="dot dot-green"></span>
+                    </div>
+                    <div class="terminal-title">Perguntas</div>
+                    <div style="width: 50px;"></div>
+                </div>
+                
+                <div class="quiz-progress-bar-container">
+                    <div class="quiz-progress-bar" id="quiz-progress"></div>
+                </div>
+
+                <div class="quiz-body">
+                    <!-- QUIZ QUESTIONS CONTAINER (JS INJECTS CONTENT) -->
+                    <div id="quiz-questions-container"></div>
+
+                    <!-- QUIZ RESULT CONTAINER -->
+                    <div id="quiz-result-card" class="quiz-result-card">
+                        <div class="result-score-circle">
+                            <span class="result-score-num" id="final-score">0</span>
+                            <span class="result-score-total">/ 10 ACERTOS</span>
+                        </div>
+                        <h3 id="result-title" style="font-size: 1.8rem; margin-bottom: 10px;">Avaliando...</h3>
+                        <p id="result-desc" style="color: var(--text-muted); margin-bottom: 25px;">Sua pontuação foi registrada em nosso terminal.</p>
+                        <button class="btn-cyber" onclick="resetQuiz()"> Reiniciar Avaliação</button>
+                    </div>
+
+                    <!-- CONTROLS -->
+                    <div class="quiz-controls" id="quiz-controls">
+                        <span id="step-indicator" style="font-family: 'Fira Code', monospace; color: var(--purple-light);">Pergunta 1 de 10</span>
+                        <button class="btn-cyber" id="next-btn" onclick="nextQuestion()" disabled>Próxima &gt;</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- JOGO DA FORCA -->
+        <section>
+            <h2>Jogo da Forca</h2>
+            <div class="hangman-container">
+                <p style="color: var(--text-muted);">Decodifique a palavra-chave secreta do universo de QA:</p>
+                <div class="word-display" id="word-display">_ _ _ _ _</div>
+                <div class="status-tracker">Tentativas restantes: <span id="chances-left">6</span></div>
+                <div class="keyboard" id="keyboard"></div>
+                <button class="btn-cyber" onclick="initHangman()" style="margin-top: 10px;"> Reiniciar Terminal</button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        /* --- CARD FLIP --- */
+        function toggleCard(card) {
+            card.classList.toggle('flipped');
+        }
+
+        /* --- DADOS DO QUIZ --- */
+        const quizQuestions = [
+            {
+                q: "Qual o objetivo principal do teste de software?",
+                options: [
+                    "Provar que o software não tem nenhum tipo de código.",
+                    "Identificar falhas e avaliar a qualidade antes da implantação.",
+                    "Aumentar o tempo de desenvolvimento da aplicação."
+                ],
+                correct: 1
+            },
+            {
+                q: "Quanto mais cedo um bug é descoberto no ciclo de vida do software:",
+                options: [
+                    "Mais barata é sua correção.",
+                    "Mais difícil se torna para ser corrigido.",
+                    "Nenhuma alteração é sentida nos custos."
+                ],
+                correct: 0
+            },
+            {
+                q: "Qual tipo de teste avalia pequenas partes isoladas do código?",
+                options: [
+                    "Teste de Desempenho",
+                    "Teste Unitário",
+                    "Teste de Usabilidade"
+                ],
+                correct: 1
+            },
+            {
+                q: "O teste que avalia a comunicação entre múltiplos módulos é o:",
+                options: [
+                    "Teste de Integração",
+                    "Teste de Regressão",
+                    "Teste de Fumaça"
+                ],
+                correct: 0
+            },
+            {
+                q: "Testar a estabilidade do sistema sob alta carga faz parte do:",
+                options: [
+                    "Teste Unitário",
+                    "Teste de Segurança",
+                    "Teste de Desempenho"
+                ],
+                correct: 2
+            },
+            {
+                q: "Por que sistemas com falhas graves em testes são impedidos de ser implantados?",
+                options: [
+                    "Para evitar prejuízos financeiros e danos à reputação.",
+                    "Porque é uma regra onde os desenvolvedores escolhem o que fazer.",
+                    "Apenas para gastar tempo da equipe de TI."
+                ],
+                correct: 0
+            },
+            {
+                q: "A validação das regras de negócio do sistema é o foco dos testes:",
+                options: [
+                    "Estruturais",
+                    "Funcionais",
+                    "Automatizados de Carga"
+                ],
+                correct: 1
+            },
+            {
+                q: "Testes de segurança visam identificar principalmente:",
+                options: [
+                    "Se as cores da página estão bonitas.",
+                    "Vulnerabilidades e brechas de invasão.",
+                    "O tempo exato de digitação do usuário."
+                ],
+                correct: 1
+            },
+            {
+                q: "Testar um software elimina completamente a presença de bugs?",
+                options: [
+                    "Sim, garante 100% de ausência de erros.",
+                    "Não, reduz drasticamente os riscos, mas não garante perfeição total.",
+                    "Testes apenas servem para criar bugs adicionais."
+                ],
+                correct: 1
+            },
+            {
+                q: "Um dos objetivos do Teste de Aceitação é:",
+                options: [
+                    "Garantir que o cliente final valide se o sistema atende às suas necessidades.",
+                    "Reescrever o código fonte em outra linguagem.",
+                    "Testar os componentes de hardware do servidor."
+                ],
+                correct: 0
+            }
+        ];
+
+        let currentQuestionIdx = 0;
+        let userAnswers = new Array(quizQuestions.length).fill(null);
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-questions-container');
+            container.innerHTML = '';
+
+            quizQuestions.forEach((item, index) => {
+                const stepDiv = document.createElement('div');
+                stepDiv.className = `quiz-step ${index === 0 ? 'active' : ''}`;
+                stepDiv.id = `step-${index}`;
+
+                const letters = ['A', 'B', 'C'];
+                const optionsHtml = item.options.map((opt, optIdx) => `
+                    <div class="cyber-option" onclick="selectOption(${index}, ${optIdx}, this)">
+                        <div class="opt-prefix">${letters[optIdx]}</div>
+                        <div>${opt}</div>
+                    </div>
+                `).join('');
+
+                stepDiv.innerHTML = `
+                    <div class="question-number">&gt; QUESTÃO: 0${index + 1}</div>
+                    <div class="question-text">${item.q}</div>
+                    <div class="cyber-options">${optionsHtml}</div>
+                `;
+
+                container.appendChild(stepDiv);
+            });
+
+            updateQuizUI();
+        }
+
+        function selectOption(qIdx, optIdx, element) {
+            userAnswers[qIdx] = optIdx;
+
+            // Visual highlight
+            const parent = element.parentElement;
+            const options = parent.querySelectorAll('.cyber-option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+
+            document.getElementById('next-btn').disabled = false;
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIdx < quizQuestions.length - 1) {
+                document.getElementById(`step-${currentQuestionIdx}`).classList.remove('active');
+                currentQuestionIdx++;
+                document.getElementById(`step-${currentQuestionIdx}`).classList.add('active');
+                updateQuizUI();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function updateQuizUI() {
+            const progressPct = ((currentQuestionIdx + 1) / quizQuestions.length) * 100;
+            document.getElementById('quiz-progress').style.width = `${progressPct}%`;
+            document.getElementById('step-indicator').textContent = `Pergunta ${currentQuestionIdx + 1} de ${quizQuestions.length}`;
+            
+            const isLast = currentQuestionIdx === quizQuestions.length - 1;
+            document.getElementById('next-btn').innerHTML = isLast ? 'Finalizar ' : 'Próxima &gt;';
+            document.getElementById('next-btn').disabled = userAnswers[currentQuestionIdx] === null;
+        }
+
+        function finishQuiz() {
+            let score = 0;
+            userAnswers.forEach((ans, idx) => {
+                if (ans === quizQuestions[idx].correct) score++;
+            });
+
+            document.getElementById('quiz-questions-container').style.display = 'none';
+            document.getElementById('quiz-controls').style.display = 'none';
+            
+            const resultCard = document.getElementById('quiz-result-card');
+            resultCard.style.display = 'block';
+
+            document.getElementById('final-score').textContent = score;
+
+            const title = document.getElementById('result-title');
+            const desc = document.getElementById('result-desc');
+
+            if (score >= 8) {
+                title.textContent = "Excelente! QA Senior Level 🏆";
+                title.style.color = "var(--neon-green)";
+                desc.textContent = "Você dominou completamente os conceitos de Engenharia de Qualidade de Software!";
+            } else if (score >= 5) {
+                title.textContent = "Bom trabalho! QA Mid Level ⚡";
+                title.style.color = "var(--purple-light)";
+                desc.textContent = "Você tem uma boa base, mas vale a pena revisar alguns conceitos teóricos.";
+            } else {
+                title.textContent = "Atenção necessária ⚠️";
+                title.style.color = "var(--neon-pink)";
+                desc.textContent = "Recomendamos que revise a documentação e tente novamente.";
+            }
+        }
+
+        function resetQuiz() {
+            currentQuestionIdx = 0;
+            userAnswers = new Array(quizQuestions.length).fill(null);
+            document.getElementById('quiz-questions-container').style.display = 'block';
+            document.getElementById('quiz-controls').style.display = 'flex';
+            document.getElementById('quiz-result-card').style.display = 'none';
+            renderQuiz();
+        }
+
+        /* --- LÓGICA DO JOGO DA FORCA --- */
+        const words = ['QUALIDADE', 'INTEGRACAO', 'DESEMPENHO', 'SEGURANCA', 'AUTOMACAO', 'REQUISITO'];
+        let selectedWord = '';
+        let guessedLetters = [];
+        let remainingChances = 6;
+
+        function initHangman() {
+            selectedWord = words[Math.floor(Math.random() * words.length)];
+            guessedLetters = [];
+            remainingChances = 6;
+            document.getElementById('chances-left').textContent = remainingChances;
+            
+            updateWordDisplay();
+            generateKeyboard();
+        }
+
+        function updateWordDisplay() {
+            let display = '';
+            for (let letter of selectedWord) {
+                if (guessedLetters.includes(letter)) {
+                    display += letter + ' ';
+                } else {
+                    display += '_ ';
+                }
+            }
+            document.getElementById('word-display').textContent = display.trim();
+
+            if (!display.includes('_')) {
+                document.getElementById('word-display').textContent = selectedWord + ' 🎉';
+                document.getElementById('word-display').style.color = "var(--neon-green)";
+                disableAllKeys();
+            }
+        }
+
+        function generateKeyboard() {
+            const keyboardContainer = document.getElementById('keyboard');
+            keyboardContainer.innerHTML = '';
+            const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+            alphabet.forEach(letter => {
+                const btn = document.createElement('button');
+                btn.textContent = letter;
+                btn.className = 'key-btn';
+                btn.onclick = () => makeGuess(letter, btn);
+                keyboardContainer.appendChild(btn);
+            });
+        }
+
+        function makeGuess(letter, button) {
+            button.disabled = true;
+            guessedLetters.push(letter);
+
+            if (selectedWord.includes(letter)) {
+                updateWordDisplay();
+            } else {
+                remainingChances--;
+                document.getElementById('chances-left').textContent = remainingChances;
+                if (remainingChances === 0) {
+                    document.getElementById('word-display').textContent = selectedWord;
+                    document.getElementById('word-display').style.color = "var(--neon-pink)";
+                    disableAllKeys();
+                }
+            }
+        }
+
+        function disableAllKeys() {
+            const buttons = document.querySelectorAll('.key-btn');
+            buttons.forEach(btn => btn.disabled = true);
+        }
+
+        // Inicializar ao carregar
+        window.onload = () => {
+            renderQuiz();
+            initHangman();
+        };
+    </script>
+</body>
+</html>
